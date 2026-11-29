@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form class="card" action="{{ url_for('add_task') }}" method="post">
+    <h2>Add a new task</h2>
+    <input type="text" name="title" placeholder="Title" maxlength="100" required>
+    <textarea name="description" placeholder="Description (optional)" maxlength="500" rows="3"></textarea>
+    <button type="submit" class="btn primary">Add Task</button>
+</form>
+
+<h2>All tasks ({{ tasks|length }})</h2>
+
+{% if tasks %}
+    {% for task in tasks %}
+    <div class="card task {% if task.completed %}done{% endif %}">
+        <div class="task-info">
+            <h3>{{ task.title }}</h3>
+            {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+            <small>Added {{ task.created_at.strftime('%d %b %Y, %H:%M') }}
+                &middot; {{ 'Completed' if task.completed else 'Pending' }}</small>
+        </div>
+        <div class="task-actions">
+            <form action="{{ url_for('toggle_complete', task_id=task.id) }}" method="post">
+                <button class="btn">{{ 'Undo' if task.completed else 'Complete' }}</button>
+            </form>
+            <a class="btn" href="{{ url_for('edit_task', task_id=task.id) }}">Edit</a>
+            <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post"
+                  onsubmit="return confirm('Delete this task?');">
+                <button class="btn danger">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="empty">No tasks yet. Add your first one above.</p>
+{% endif %}
+
+{% endblock %}

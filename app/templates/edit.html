@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form class="card" method="post">
+    <h2>Edit task</h2>
+    <input type="text" name="title" value="{{ task.title }}" maxlength="100" required>
+    <textarea name="description" rows="4" maxlength="500">{{ task.description }}</textarea>
+    <div class="task-actions">
+        <button type="submit" class="btn primary">Save</button>
+        <a class="btn" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+</form>
+
+{% endblock %}
